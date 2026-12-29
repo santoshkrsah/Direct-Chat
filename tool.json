@@ -1,0 +1,6 @@
+{
+  "name": "Direct Chat",
+  "description": "Send a WhatsApp message to any number without saving it in your contacts.",
+  "icon": "favicon.svg",
+  "category": ["Internet"]
+}

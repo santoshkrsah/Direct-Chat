@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direct Chat</title>
+<!-- Link preview in chats (WhatsApp, Telegram, Teams...). The address is the live site: change it with the domain. -->
+<meta name="description" content="Send a WhatsApp message to any number without saving it in your contacts.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jugaad Box">
+<meta property="og:title" content="Direct Chat · Jugaad Box">
+<meta property="og:description" content="Send a WhatsApp message to any number without saving it in your contacts.">
+<meta property="og:image" content="https://plush-chocolate-owl-35.hostingersite.com/Direct-Chat/og.png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="../theme.js?v=6"></script>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --fill:#4f46e5; --soft:#eef2ff; --err:#dc2626; }
+  :root[data-theme="dark"] { --bg:#111113; --card:#1a1b1e; --ink:#ededf0; --muted:#a3a6ae; --line:#2e3035; --brand:#9ea8ff; --fill:#5b63e0; --soft:#25273a; --err:#f98080; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); touch-action:manipulation; }
+  header, main { max-width:1280px; margin:0 auto; padding-inline:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:12px; font-weight:700; font-size:18px; }
+  header div { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  header a { color:var(--muted); text-decoration:none; font-weight:500; font-size:14px; margin-right:6px; }
+  main { padding-bottom:40px; display:grid; gap:12px; }
+  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; min-width:0; }
+  button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; cursor:pointer; }
+  button:hover:enabled, button:focus-visible { border-color:var(--brand); }
+  button:disabled { color:var(--muted); opacity:.6; cursor:default; }
+  .name { display:block; font-weight:500; margin-bottom:6px; }
+  .name small { color:var(--muted); font-weight:400; font-size:13px; }
+  .box { display:flex; align-items:stretch; background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  .box:focus-within, textarea:focus { border-color:var(--brand); outline:none; }
+  .cc { position:relative; display:flex; align-items:center; gap:6px; padding:0 12px; border-right:1px solid var(--line); border-radius:9px 0 0 9px; font-size:18px; font-weight:600; }
+  .cc:hover, .cc:focus-within { background:var(--soft); }
+  .cc svg { color:var(--muted); }
+  .cc select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+  .cc option { background:var(--card); color:var(--ink); }
+  #number { flex:1; min-width:0; padding:12px; border:0; background:none; color:var(--ink); font:inherit; font-size:20px; font-weight:600; outline:none; }
+  #number::placeholder { color:var(--muted); font-weight:400; opacity:.7; }
+  #paste { border:0; background:none; color:var(--brand); font-weight:500; padding:0 14px; }
+  #paste:hover, #paste:focus-visible { text-decoration:underline; }
+  #error { min-height:22px; margin:4px 0 8px; color:var(--err); font-size:14px; }
+  textarea { display:block; width:100%; min-height:130px; padding:12px; resize:vertical; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; font:inherit; font-size:16px; }
+  .label, #where { color:var(--muted); }
+  #hero { font-size:36px; font-weight:800; line-height:1.2; margin:2px 0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  #hero.empty { color:var(--muted); }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  #open { flex:1 1 200px; padding:12px 18px; border:1px solid transparent; border-radius:10px; background:var(--fill); color:#fff; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; }
+  #open:hover { filter:brightness(1.08); }
+  #open:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  #open[aria-disabled="true"] { opacity:.55; }
+  .note { color:var(--muted); font-size:13px; margin:14px 0 0; }
+  main > .note { margin-top:2px; }
+  @media (max-width:800px) { .two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:560px) {
+    header, main { padding-inline:10px; }
+    .card { padding:14px; }
+    textarea { min-height:96px; }
+    #hero { font-size:30px; }
+    #open { flex-basis:100%; }
+    #copy, #clear { flex:1; }
+  }
+</style>
+</head>
+<body>
+<header><div><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22">Direct Chat</div><span data-theme-slot></span></header>
+<main>
+  <div class="two">
+    <section class="card">
+      <label class="name" for="number">Phone number</label>
+      <div class="box">
+        <div class="cc"><span id="dial">+91</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select id="country" aria-label="Country"></select></div>
+        <input id="number" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210" aria-describedby="error">
+        <button type="button" id="paste">Paste</button>
+      </div>
+      <p id="error" role="status"></p>
+      <label class="name" for="text">Message <small>(optional)</small></label>
+      <textarea id="text" maxlength="1000" placeholder="Hi, is this still available?"></textarea>
+    </section>
+
+    <section class="card">
+      <div class="label">Chat with</div>
+      <div id="hero" class="empty">No number yet</div>
+      <div id="where">India</div>
+      <p class="note" id="landline" hidden>This looks like a landline. It works only if a business uses it on WhatsApp.</p>
+      <div class="actions">
+        <a id="open" role="link" tabindex="0" rel="noopener noreferrer" aria-disabled="true">Open in WhatsApp</a>
+        <button type="button" id="copy" disabled>Copy link</button>
+        <button type="button" id="clear" disabled>Clear</button>
+      </div>
+      <p class="note">WhatsApp opens with your message typed in. Nothing is sent until you press send there.</p>
+    </section>
+  </div>
+  <p class="note">The number and message are not saved here and do not reach our server; they go only to WhatsApp when you open the chat. Direct Chat is not made by WhatsApp.</p>
+</main>
+<script src="chat.js?v=1"></script>
+</body>
+
+</html>
