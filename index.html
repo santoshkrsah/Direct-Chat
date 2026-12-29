@@ -44,8 +44,9 @@
   .cc option { background:var(--card); color:var(--ink); }
   #number { flex:1; min-width:0; padding:12px; border:0; background:none; color:var(--ink); font:inherit; font-size:20px; font-weight:600; outline:none; }
   #number::placeholder { color:var(--muted); font-weight:400; opacity:.7; }
-  #paste { border:0; background:none; color:var(--brand); font-weight:500; padding:0 14px; }
-  #paste:hover, #paste:focus-visible { text-decoration:underline; }
+  #paste { flex:none; display:grid; place-items:center; width:48px; padding:0; border:0; border-radius:9px; background:none; color:var(--brand); }
+  #paste:hover, #paste:focus-visible { background:var(--soft); }
+  #paste:focus-visible { outline:2px solid var(--brand); outline-offset:-2px; }
   #error { min-height:22px; margin:4px 0 8px; color:var(--err); font-size:14px; }
   textarea { display:block; width:100%; min-height:130px; padding:12px; resize:vertical; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; font:inherit; font-size:16px; }
   .label, #where { color:var(--muted); }
@@ -78,7 +79,7 @@
       <div class="box">
         <div class="cc"><span id="dial">+91</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select id="country" aria-label="Country"></select></div>
         <input id="number" type="tel" inputmode="tel" autocomplete="off" placeholder="98765 43210" aria-describedby="error">
-        <button type="button" id="paste">Paste</button>
+        <button type="button" id="paste" title="Paste" aria-label="Paste the number"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5H5.5A1.5 1.5 0 0 0 4 6v12.5A1.5 1.5 0 0 0 5.5 20H8M15 4.5h1.5A1.5 1.5 0 0 1 18 6v1.5"/><rect x="7" y="2.8" width="8" height="3.6" rx="1.1"/><rect x="11.5" y="11" width="9.5" height="10.5" rx="1.5"/><path d="M14.5 15h3.5M14.5 18h2"/></svg></button>
       </div>
       <p id="error" role="status"></p>
       <label class="name" for="text">Message <small>(optional)</small></label>
@@ -100,7 +101,7 @@
   </div>
   <p class="note">The number and message are not saved here and do not reach our server; they go only to WhatsApp when you open the chat. Direct Chat is not made by WhatsApp.</p>
 </main>
-<script src="direct.js?v=1"></script>
+<script src="direct.js?v=2"></script>
 </body>
 
 </html>

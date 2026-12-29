@@ -127,7 +127,11 @@ $('clear').onclick = () => { number.value = text.value = ''; show(); number.focu
 
 $('paste').hidden = !navigator.clipboard?.readText;
 $('paste').onclick = async () => {
-  try { number.value = (await navigator.clipboard.readText()).replace(/\s+/g, ' ').slice(0, 300); tidy(); } catch { number.focus(); }
+  let copied = null;
+  try { copied = (await navigator.clipboard.readText()).replace(/\s+/g, ' ').trim().slice(0, 300); } catch {}
+  if (copied && /\p{Nd}/u.test(copied)) { number.value = copied; return tidy(); }
+  number.focus();
+  $('error').textContent = copied === null ? 'The browser did not allow pasting. Paste into the box yourself.' : 'No number is copied yet.';
 };
 addEventListener('pageshow', () => show()); // the browser may fill in the old values
 show();
