@@ -1,6 +1,6 @@
 # Direct Chat
 
-**Live (test site):** <https://tools.infy.click/Direct-Chat/>
+**Live (test site):** <https://tools.infy.click/Direct-Chat/> · [How to use it](https://tools.infy.click/help.html#Direct-Chat)
 
 Send a WhatsApp message to any number without saving it in your contacts. Runs in
 the browser. Part of [Jugaad Box](https://github.com/santoshkrsah/Jugaad-Box).
